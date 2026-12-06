@@ -1,20 +1,10 @@
-# Senior Design EmotiBit and assistance model
+# Steady: EmotiBit firmware and early model
 
-- EmotiBit-BLE contains the SDK snapshot, BLE firmware, and Python receiver.
-- assistance_model contains the portable model and its Python inference code.
+This repo holds the original bench implementation for my Iowa State senior design work. I used it to exercise the BLE packet format on the ESP32 and run the first portable assistance model against a synthetic input.
 
-The model was trained on VitaStress lab tasks. The output is an experimental
-assistance prompt. Live EmotiBit integration and PTSD episode detection
-performance remain unverified.
+The consolidated [Senior Design portfolio](https://github.com/sumedhs2/SeniorDesign) carries this repo's history and adds the later model evaluation, signal-quality controller, and cross-study experiments.
 
-To exercise the model without participant recordings:
+- [Firmware and packet decoder](EmotiBit-BLE/)
+- [Portable model and demo](assistance_model/)
 
-    cd assistance_model
-    python demo.py
-
-The BLE decoder simulation runs from EmotiBit-BLE with:
-
-    python receive.py --simulate
-
-The verified board-specific bootloader, application, and partition images are
-on the university drive in X:/SeniorDesign/EmotiBit-BLE/bench-build.
+Run `python EmotiBit-BLE/receive.py --simulate` for a BLE packet simulation or `python assistance_model/demo.py` for a synthetic model run.
